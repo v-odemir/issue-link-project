@@ -58,6 +58,8 @@
         left = [x for x in values if x < pivot]
         middle = [x for x in values if x == pivot]
         right = [x for x in values if x > pivot]
+        end = len(values) - 1
+        print(f"Sorting: {values}, Pivot: {pivot}, Left: {left}, Middle: {middle}, Right: {right}")
         return CopilotVS.quick_sort_recursive(left) + middle + CopilotVS.quick_sort_recursive(right)
 
     @staticmethod

@@ -85,6 +85,36 @@ def insertion_sort(items: list[T]) -> list[T]:
     return arr
 
 
+def heap_sort(items: list[T]) -> list[T]:
+    """Yığın sıralaması (Heap Sort) ile yeni bir sıralı liste döndürür."""
+    arr = list(items)
+    n = len(arr)
+
+    for i in range(n // 2 - 1, -1, -1):
+        _heapify(arr, n, i)
+
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        _heapify(arr, i, 0)
+
+    return arr
+
+
+def _heapify(arr: list[T], heap_size: int, root_index: int) -> None:
+    largest = root_index
+    left = 2 * root_index + 1
+    right = 2 * root_index + 2
+
+    if left < heap_size and arr[left] > arr[largest]:
+        largest = left
+    if right < heap_size and arr[right] > arr[largest]:
+        largest = right
+
+    if largest != root_index:
+        arr[root_index], arr[largest] = arr[largest], arr[root_index]
+        _heapify(arr, heap_size, largest)
+
+
 if __name__ == "__main__":
     sample = [64, 34, 25, 12, 22, 11, 90]
     expected = sorted(sample)
@@ -95,6 +125,7 @@ if __name__ == "__main__":
         ("Quick Sort", quick_sort),
         ("Selection Sort", selection_sort),
         ("Insertion Sort", insertion_sort),
+        ("Heap Sort", heap_sort),
     ):
         output = fn(sample)
         assert output == expected, f"{name} başarısız: {output}"
@@ -114,6 +145,7 @@ if __name__ == "__main__":
       ("Quick Sort", quick_sort),
       ("Selection Sort", selection_sort),
       ("Insertion Sort", insertion_sort),
+      ("Heap Sort", heap_sort),
    ):
       output = fn(sample)
       assert output == expected, f"{name} başarısız: {output}"
@@ -129,6 +161,7 @@ if _source__ == "__main__":
         ("Quick Sort", quick_sort),
         ("Selection Sort", selection_sort),
         ("Insertion Sort", insertion_sort),
+        ("Heap Sort", heap_sort),
     ):
         output = fn(sample)
         assert output == expected, f"{name} başarısız: {output}"

@@ -36,7 +36,9 @@ def merge_sort(items: list[T]) -> list[T]:
 def _merge(left: list[T], right: list[T]) -> list[T]:
     result: list[T] = []
     i = j = 0
-    while i < len(left) and j < len(right):
+    for _ in range(len(left) + len(right)):
+        if i >= len(left) or j >= len(right):
+            break
         if left[i] <= right[j]:
             result.append(left[i])
             i += 1

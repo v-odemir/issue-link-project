@@ -1,4 +1,4 @@
-"""Üç farklı sıralama algoritması içeren örnek modül."""
+"""Farklı sıralama algoritmaları içeren örnek modül."""
 
 from __future__ import annotations
 
@@ -60,6 +60,31 @@ def quick_sort(items: list[T]) -> list[T]:
     return quick_sort(less) + equal + quick_sort(greater)
 
 
+def selection_sort(items: list[T]) -> list[T]:
+    """Seçmeli sıralama ile yeni bir sıralı liste döndürür."""
+    arr = list(items)
+    for i in range(len(arr)):
+        min_index = i
+        for j in range(i + 1, len(arr)):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr
+
+
+def insertion_sort(items: list[T]) -> list[T]:
+    """Eklemeli sıralama ile yeni bir sıralı liste döndürür."""
+    arr = list(items)
+    for i in range(1, len(arr)):
+        item = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > item:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = item
+    return arr
+
+
 if __name__ == "__main__":
     sample = [64, 34, 25, 12, 22, 11, 90]
     expected = sorted(sample)
@@ -68,6 +93,8 @@ if __name__ == "__main__":
         ("Bubble Sort", bubble_sort),
         ("Merge Sort", merge_sort),
         ("Quick Sort", quick_sort),
+        ("Selection Sort", selection_sort),
+        ("Insertion Sort", insertion_sort),
     ):
         output = fn(sample)
         assert output == expected, f"{name} başarısız: {output}"
@@ -85,8 +112,25 @@ if __name__ == "__main__":
       ("Bubble Sort", bubble_sort),
       ("Merge Sort", merge_sort),
       ("Quick Sort", quick_sort),
+      ("Selection Sort", selection_sort),
+      ("Insertion Sort", insertion_sort),
    ):
       output = fn(sample)
       assert output == expected, f"{name} başarısız: {output}"
       print(f"{name}: {output}")
       print(f"{name} başarıyla tamamlandı.")
+
+if _source__ == "__main__":
+    sample = [64, 34, 25, 12, 22, 11, 90]
+    expected = sorted(sample)
+    for name, fn in (
+        ("Bubble Sort", bubble_sort),
+        ("Merge Sort", merge_sort),
+        ("Quick Sort", quick_sort),
+        ("Selection Sort", selection_sort),
+        ("Insertion Sort", insertion_sort),
+    ):
+        output = fn(sample)
+        assert output == expected, f"{name} başarısız: {output}"
+        print(f"{name}: {output}")
+        print(f"{name} başarıyla tamamlandı.")  

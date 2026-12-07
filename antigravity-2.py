@@ -117,6 +117,24 @@ def _heapify(arr: list[T], heap_size: int, root_index: int) -> None:
         _heapify(arr, heap_size, largest)
 
 
+def shell_sort(items: list[T]) -> list[T]:
+    """Kabuk sıralaması (Shell Sort) ile yeni bir sıralı liste döndürür."""
+    arr = list(items)
+    gap = len(arr) // 2
+
+    while gap > 0:
+        for i in range(gap, len(arr)):
+            item = arr[i]
+            j = i
+            while j >= gap and arr[j - gap] > item:
+                arr[j] = arr[j - gap]
+                j -= gap
+            arr[j] = item
+        gap //= 2
+
+    return arr
+
+
 if __name__ == "__main__":
     sample = [64, 34, 25, 12, 22, 11, 90]
     expected = sorted(sample)
@@ -128,6 +146,7 @@ if __name__ == "__main__":
         ("Selection Sort", selection_sort),
         ("Insertion Sort", insertion_sort),
         ("Heap Sort", heap_sort),
+        ("Shell Sort", shell_sort),
     ):
         output = fn(sample)
         assert output == expected, f"{name} başarısız: {output}"
@@ -148,6 +167,7 @@ if __name__ == "__main__":
       ("Selection Sort", selection_sort),
       ("Insertion Sort", insertion_sort),
       ("Heap Sort", heap_sort),
+      ("Shell Sort", shell_sort),
    ):
       output = fn(sample)
       assert output == expected, f"{name} başarısız: {output}"
@@ -164,6 +184,7 @@ if _source__ == "__main__":
         ("Selection Sort", selection_sort),
         ("Insertion Sort", insertion_sort),
         ("Heap Sort", heap_sort),
+        ("Shell Sort", shell_sort),
     ):
         output = fn(sample)
         assert output == expected, f"{name} başarısız: {output}"

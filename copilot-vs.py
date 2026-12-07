@@ -95,3 +95,20 @@
             result[i], result[0] = result[0], result[i]  # swap
             CopilotVS._heapify(result, i, 0)
         return result
+
+    @staticmethod
+    def _heapify(values: list, size: int, root: int) -> None:
+        while True:
+            largest = root
+            left = 2 * root + 1
+            right = left + 1
+
+            if left < size and values[left] > values[largest]:
+                largest = left
+            if right < size and values[right] > values[largest]:
+                largest = right
+            if largest == root:
+                break
+
+            values[root], values[largest] = values[largest], values[root]
+            root = largest

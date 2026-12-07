@@ -65,14 +65,18 @@
         """Return a new list sorted in ascending order using bubble sort."""
         result = list(values)
 
-        for end in range(len(result) - 1, 0, -1):
+        end = len(result) - 1
+        while end > 0:
             swapped = False
-            for index in range(end):
+            index = 0
+            while index < end:
                 if result[index] > result[index + 1]:
                     result[index], result[index + 1] = result[index + 1], result[index]
                     swapped = True
+                index += 1
             if not swapped:
                 break
+            end -= 1
 
         return result
     

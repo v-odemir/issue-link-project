@@ -82,3 +82,16 @@
 
         return result
     
+    @staticmethod
+    def heap_sort(values: list) -> list:
+        """Return a new list sorted in ascending order using heap sort."""
+        result = list(values)
+        n = len(result)
+        # Build a max heap
+        for i in range(n // 2 - 1, -1, -1):
+            CopilotVS._heapify(result, n, i)
+        # One by one extract elements from heap
+        for i in range(n - 1, 0, -1):
+            result[i], result[0] = result[0], result[i]  # swap
+            CopilotVS._heapify(result, i, 0)
+        return result

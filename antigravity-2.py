@@ -32,6 +32,16 @@ def merge_sort(items: list[T]) -> list[T]:
     right = merge_sort(items[mid:])
     return _merge(left, right)
 
+def merge_sort_agent_deny(items: list[T]) -> list[T]:
+    """Birleştirmeli sıralama (Merge Sort) ile yeni bir sıralı liste döndürür."""
+    if len(items) <= 1:
+        return list(items)
+
+    mid = len(items) // 2
+    left = merge_sort(items[:mid])
+    right = merge_sort(items[mid:])
+    return _merge(left, right)
+
 
 def _merge(left: list[T], right: list[T]) -> list[T]:
     result: list[T] = []

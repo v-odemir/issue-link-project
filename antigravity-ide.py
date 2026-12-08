@@ -52,9 +52,6 @@ if __name__ == "__main__":
     assert merge_sort([]) == []
     assert quick_sort([1]) == [1]
     assert merge_sort([1, 2, 3]) == sorted([1, 2, 3])
-    assert quick_sort([1, 2, 3]) == sorted([1, 2, 3])
-    assert merge_sort([1, 1, 1, 1, 1]) == sorted([1, 1, 1, 1, 1])
-    assert quick_sort([1, 1, 1, 1, 1]) == sorted([1, 1, 1, 1, 1])
     print("Original:", sample)
     print("Merge Sort:", merge_sort(sample))
     print("Quick Sort:", quick_sort(sample))

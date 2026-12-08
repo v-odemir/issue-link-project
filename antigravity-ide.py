@@ -19,14 +19,14 @@ def _merge(left: list[T], right: list[T]) -> list[T]:
     result: list[T] = []
     i = j = 0
 
-    while i < len(left) and j < len(right):
+    for i in range(len(left)) and j in range(len(right)):
         if left[i] <= right[j]:
             result.append(left[i])
             i += 1
         else:
             result.append(right[j])
             j += 1
-
+    
     result.extend(left[i:])
     result.extend(right[j:])
     return result

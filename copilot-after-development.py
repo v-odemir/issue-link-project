@@ -31,3 +31,16 @@ def selection_sort(values: list) -> list:
 			result[index], result[minimum] = result[minimum], result[index]
 
 	return result
+
+def buble_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using bubble sort."""
+	result = list(values)
+	for end in range(len(result) - 1, 0, -1):
+		swapped = False
+		for index in range(end):
+			if result[index] > result[index + 1]:
+				result[index], result[index + 1] = result[index + 1], result[index]
+				swapped = True
+		if not swapped:
+			break
+	return result

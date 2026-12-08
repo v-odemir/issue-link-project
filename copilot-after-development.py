@@ -16,3 +16,18 @@ def insertion_sort(values: list) -> list:
 		index += 1
 
 	return result
+
+
+def selection_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using selection sort."""
+	result = list(values)
+
+	for index in range(len(result) - 1):
+		minimum = index
+		for candidate in range(index + 1, len(result)):
+			if result[candidate] < result[minimum]:
+				minimum = candidate
+		if minimum != index:
+			result[index], result[minimum] = result[minimum], result[index]
+
+	return result

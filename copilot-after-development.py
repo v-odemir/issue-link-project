@@ -44,3 +44,14 @@ def buble_sort(values: list) -> list:
 		if not swapped:
 			break
 	return result
+
+def heap_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using heap sort."""
+	result = list(values)
+	n = len(result)
+	for start in range((n - 2) // 2, -1, -1):
+		_heapify(result, start, n - 1)
+	for end in range(n - 1, 0, -1):
+		result[end], result[0] = result[0], result[end]
+		_heapify(result, 0, end - 1)
+	return result

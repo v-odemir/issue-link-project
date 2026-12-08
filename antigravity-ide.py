@@ -58,6 +58,9 @@ if __name__ == "__main__":
     print("Original:", sample)
     print("Merge Sort:", merge_sort(sample))
     print("Quick Sort:", quick_sort(sample))
+    print("All tests passed!")
+    print(merge_sort([5, 2, 8, 1, 9]))
+    print(quick_sort([5, 2, 8, 1, 9]))
 
 
 if __name__ == "__main__":

@@ -65,3 +65,6 @@ if __name__ == "__main__":
     print("Original:", sample)
     print("Merge Sort:", merge_sort(sample))
     print("Quick Sort:", quick_sort(sample))
+    print("Bubble Sort:", bubble_sort(sample))
+    print("Merge Sort:", merge_sort(sample))
+    print("Bubble Sort:", bubble_sort(sample))    

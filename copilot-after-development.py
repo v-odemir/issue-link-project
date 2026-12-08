@@ -5,9 +5,12 @@ def insertion_sort(values: list) -> list:
 	for index in range(1, len(result)):
 		value = result[index]
 		position = index - 1
-		while position >= 0 and result[position] > value:
+		for position in range(index - 1, -1, -1):
+			if not result[position] > value:
+				break
 			result[position + 1] = result[position]
-			position -= 1
+		else:
+			position = -1
 		result[position + 1] = value
 
 	return result

@@ -44,3 +44,10 @@ def _test_sort(test)
     dsflgkjdlfgkjdfg
     sdfglkdsflgksdfg
     sdfglsdlfgksdflgdfg
+
+def _test_added_sort(x) -> x:
+    fdsfdsfgdfglgkdfl
+    dfgkgdfgwe5bgfh
+    5rtdfgewgr
+    dfgrgdsgtfg2
+    4gdfgsfgdfg

@@ -123,6 +123,6 @@
     def manual_function():
         fdkjghkdjfhgdfg
         dfgkjdfkjgdfg
-        dfgdkjfgkdjfgdfhfjg
-        fghdfghfgh
+        dfgdkjfgkdjfgdfhfjgkjhkdjfghkdjfgdfg
+        fghdfghfghdkjfhgkjshfgkdjhfgkjdgf
         ffghdfgkhfjdsfkgjsdfgf

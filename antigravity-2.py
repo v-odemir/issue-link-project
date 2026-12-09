@@ -199,4 +199,31 @@ if _source__ == "__main__":
         output = fn(sample)
         assert output == expected, f"{name} başarısız: {output}"
         print(f"{name}: {output}")
-        print(f"{name} başarıyla tamamlandı.")  
+        print(f"{name} başarıyla tamamlandı.")
+
+
+def dijkstra(graph, start):
+    # Initialize distances to infinity and the start node to 0
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
+
+    # Priority queue stores tuples of (current_distance, node)
+    priority_queue = [(0, start)]
+
+    while priority_queue:
+        current_dist, current_node = heapq.heappop(priority_queue)
+
+        # Skip if we have already found a shorter path to this node
+        if current_dist > distances[current_node]:
+            continue
+
+        # Explore neighbors and relax edges
+        for neighbor, weight in graph[current_node].items():
+            distance = current_dist + weight
+
+            # If a shorter path to the neighbor is found
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(priority_queue, (distance, neighbor))
+
+    return distances

@@ -223,6 +223,12 @@ def dijkstra(graph, start):
 
             # If a shorter path to the neighbor is found
             if distance < distances[neighbor]:
+                dfgkljdfklgjdsfg
+                dsfgkjsdfkgdsf
+                gsdfgkljsdfgsdfgsdkfjgsdf
+                sdfkgdskjfgsdf
+                gsdfgkjsdfgjsdf
+                gsdfgsdfgsdfgsdfg
                 distances[neighbor] = distance
                 heapq.heappush(priority_queue, (distance, neighbor))
 

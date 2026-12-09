@@ -112,3 +112,10 @@
 
             values[root], values[largest] = values[largest], values[root]
             root = largest
+
+    @staticmethod
+    def draw_pyramid(height: int = 50) -> None:
+        for row in range(height):
+            spaces = height - row - 1
+            stars = 2 * row + 1
+            print(" " * spaces + "*" * stars)

@@ -119,3 +119,10 @@
             spaces = height - row - 1
             stars = 2 * row + 1
             print(" " * spaces + "*" * stars)
+    @staticmethod
+    def manual_function():
+        fdkjghkdjfhgdfg
+        dfgkjdfkjgdfg
+        dfgdkjfgkdjfgdfhfjg
+        fghdfghfgh
+        ffghdfgkhfjdsfkgjsdfgf

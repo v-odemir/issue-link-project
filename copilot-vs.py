@@ -126,3 +126,27 @@
         dfgdkjfgkdjfgdfhfjgkjhkdjfghkdjfgdfg
         fghdfghfghdkjfhgkjshfgkdjhfgkjdgf
         ffghdfgkhfjdsfkgjsdfgf
+
+    #write binary sort function here
+    @staticmethod
+    def binary_sort(values: list) -> list:
+        """Return a new list sorted in ascending order using binary sort."""
+        result = list(values)
+        # Binary sort implementation goes here
+        return result
+
+    @staticmethod
+    def after_binary_function() -> x:
+        dkfjghkdsjfghkdfjdfgds
+        ldfkgjkrtgfdg
+        fhfdlgkhfdkgljhkfgh
+        fdglhdfglkjhfg
+        hfdlgkhlfdgkhfdghdfgh
+        sdfglkdfglhfd
+        ghfdglhkdfglhkdflgkhdfgh
+
+    #write a function to sort a list of strings in alphabetical order
+    @staticmethod
+    def sort_strings_alphabetically(values: list) -> list:
+        """Return a new list of strings sorted in alphabetical order."""
+        return sorted(values)

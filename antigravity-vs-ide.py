@@ -22,3 +22,19 @@ if __name__ == "__main__":
     sample = [34, 7, 23, 32, 5, 62, 12, 5]
     print("Original:", sample)
     print("Sorted:", quick_sort(sample))
+
+
+def buble_sort(arr: list[int]) -> list[int]:
+    """Sort a list of elements in ascending order using the Bubble Sort algorithm.
+    Args:
+        arr: The list of comparable elements to sort.
+    Returns:
+        A new sorted list containing the elements from `arr`.
+    """
+    n = len(arr)
+    sorted_arr = arr.copy()
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if sorted_arr[j] > sorted_arr[j+1]:
+                sorted_arr[j], sorted_arr[j+1] = sorted_arr[j+1], sorted_arr[j]
+    return sorted_arr

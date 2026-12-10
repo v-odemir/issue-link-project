@@ -87,3 +87,12 @@ def binary_sort(values: list) -> list:
 		index += 1
 
 	return result
+
+def print_pyramid(height: int = 50) -> None:
+	"""Print a pyramid made of '*' characters with the given height."""
+	row = 1
+	while row <= height:
+		spaces = " " * (height - row)
+		stars = "*" * (2 * row - 1)
+		print(spaces + stars)
+		row += 1

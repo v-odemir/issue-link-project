@@ -22,13 +22,17 @@ def selection_sort(values: list) -> list:
 	"""Return a new list sorted in ascending order using selection sort."""
 	result = list(values)
 
-	for index in range(len(result) - 1):
+	index = 0
+	while index < len(result) - 1:
 		minimum = index
-		for candidate in range(index + 1, len(result)):
+		candidate = index + 1
+		while candidate < len(result):
 			if result[candidate] < result[minimum]:
 				minimum = candidate
+			candidate += 1
 		if minimum != index:
 			result[index], result[minimum] = result[minimum], result[index]
+		index += 1
 
 	return result
 

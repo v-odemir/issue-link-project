@@ -128,3 +128,62 @@ def merge_sort(values: list) -> list:
 		right_index += 1
 
 	return merged
+
+def shortest_path_in_matrix(matrix: list, start_value, end_value) -> list:
+	"""Return the shortest path (list of (row, col) coordinates) between the
+	cells containing start_value and end_value in the given matrix, using
+	BFS over 4-directional (up, down, left, right) neighbors.
+
+	Raises ValueError if either value is not found in the matrix or if
+	no path exists between them.
+	"""
+	start = None
+	end = None
+	for row_index, row in enumerate(matrix):
+		for col_index, cell in enumerate(row):
+			if cell == start_value:
+				start = (row_index, col_index)
+			if cell == end_value:
+				end = (row_index, col_index)
+
+	if start is None or end is None:
+		raise ValueError("start_value or end_value not found in matrix")
+
+	if start == end:
+		return [start]
+
+	rows = len(matrix)
+	cols = len(matrix[0]) if rows > 0 else 0
+
+	visited = {start}
+	queue = [start]
+	previous = {}
+
+	while queue:
+		next_queue = []
+		for current in queue:
+			current_row, current_col = current
+			neighbors = (
+				(current_row - 1, current_col),
+				(current_row + 1, current_col),
+				(current_row, current_col - 1),
+				(current_row, current_col + 1),
+			)
+			for neighbor in neighbors:
+				neighbor_row, neighbor_col = neighbor
+				if not (0 <= neighbor_row < rows and 0 <= neighbor_col < cols):
+					continue
+				if neighbor in visited:
+					continue
+				visited.add(neighbor)
+				previous[neighbor] = current
+				if neighbor == end:
+					path = [end]
+					while path[-1] != start:
+						path.append(previous[path[-1]])
+					path.reverse()
+					return path
+				next_queue.append(neighbor)
+		queue = next_queue
+
+	raise ValueError("no path exists between start_value and end_value")

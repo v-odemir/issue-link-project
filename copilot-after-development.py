@@ -63,3 +63,27 @@ def heap_sort(values: list) -> list:
 		result[end], result[0] = result[0], result[end]
 		_heapify(result, 0, end - 1)
 	return result
+
+def binary_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using binary insertion sort."""
+	result = list(values)
+
+	index = 1
+	while index < len(result):
+		value = result[index]
+		low = 0
+		high = index - 1
+		while low <= high:
+			mid = (low + high) // 2
+			if result[mid] > value:
+				high = mid - 1
+			else:
+				low = mid + 1
+		position = index - 1
+		while position >= low:
+			result[position + 1] = result[position]
+			position -= 1
+		result[low] = value
+		index += 1
+
+	return result

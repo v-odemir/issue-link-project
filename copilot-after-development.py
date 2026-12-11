@@ -39,29 +39,30 @@ def selection_sort(values: list) -> list:
 def buble_sort(values: list) -> list:
 	"""Return a new list sorted in ascending order using bubble sort."""
 	result = list(values)
-	end = len(result) - 1
-	while end > 0:
+	n = len(result)
+	for end in range(n - 1, 0, -1):
 		swapped = False
-		index = 0
-		while index < end:
+		for index in range(end):
 			if result[index] > result[index + 1]:
 				result[index], result[index + 1] = result[index + 1], result[index]
 				swapped = True
-			index += 1
 		if not swapped:
 			break
-		end -= 1
 	return result
 
 def heap_sort(values: list) -> list:
 	"""Return a new list sorted in ascending order using heap sort."""
 	result = list(values)
 	n = len(result)
-	for start in range((n - 2) // 2, -1, -1):
+	start = (n - 2) // 2
+	while start >= 0:
 		_heapify(result, start, n - 1)
-	for end in range(n - 1, 0, -1):
+		start -= 1
+	end = n - 1
+	while end > 0:
 		result[end], result[0] = result[0], result[end]
 		_heapify(result, 0, end - 1)
+		end -= 1
 	return result
 
 def binary_sort(values: list) -> list:
@@ -91,12 +92,10 @@ def binary_sort(values: list) -> list:
 def print_pyramid(height: int = 50) -> None:
 	"""Print a pyramid made of '*' characters with the given height."""
 	row = 1
-	while row <= height:
+	for row in range(1, height + 1):
 		spaces = " " * (height - row)
 		stars = "*" * (2 * row - 1)
 		print(spaces + stars)
-		row += 1
-
 def merge_sort(values: list) -> list:
 	"""Return a new list sorted in ascending order using merge sort."""
 	result = list(values)
@@ -139,12 +138,18 @@ def shortest_path_in_matrix(matrix: list, start_value, end_value) -> list:
 	"""
 	start = None
 	end = None
-	for row_index, row in enumerate(matrix):
-		for col_index, cell in enumerate(row):
+	row_index = 0
+	while row_index < len(matrix):
+		row = matrix[row_index]
+		col_index = 0
+		while col_index < len(row):
+			cell = row[col_index]
 			if cell == start_value:
 				start = (row_index, col_index)
 			if cell == end_value:
 				end = (row_index, col_index)
+			col_index += 1
+		row_index += 1
 
 	if start is None or end is None:
 		raise ValueError("start_value or end_value not found in matrix")
@@ -161,7 +166,9 @@ def shortest_path_in_matrix(matrix: list, start_value, end_value) -> list:
 
 	while queue:
 		next_queue = []
-		for current in queue:
+		current_index = 0
+		while current_index < len(queue):
+			current = queue[current_index]
 			current_row, current_col = current
 			neighbors = (
 				(current_row - 1, current_col),
@@ -169,11 +176,15 @@ def shortest_path_in_matrix(matrix: list, start_value, end_value) -> list:
 				(current_row, current_col - 1),
 				(current_row, current_col + 1),
 			)
-			for neighbor in neighbors:
+			neighbor_index = 0
+			while neighbor_index < len(neighbors):
+				neighbor = neighbors[neighbor_index]
 				neighbor_row, neighbor_col = neighbor
 				if not (0 <= neighbor_row < rows and 0 <= neighbor_col < cols):
+					neighbor_index += 1
 					continue
 				if neighbor in visited:
+					neighbor_index += 1
 					continue
 				visited.add(neighbor)
 				previous[neighbor] = current
@@ -184,6 +195,8 @@ def shortest_path_in_matrix(matrix: list, start_value, end_value) -> list:
 					path.reverse()
 					return path
 				next_queue.append(neighbor)
+				neighbor_index += 1
+			current_index += 1
 		queue = next_queue
 
 	raise ValueError("no path exists between start_value and end_value")

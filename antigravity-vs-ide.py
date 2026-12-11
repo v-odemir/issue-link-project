@@ -7,15 +7,31 @@ def quick_sort(arr: list[int]) -> list[int]:
     Returns:
         A new sorted list containing the elements from `arr`.
     """
-    if len(arr) <= 1:
-        return arr
+    result = arr.copy()
+    ranges = [(0, len(result) - 1)]
 
-    pivot = arr[len(arr) // 2]
-    left = [x for x in arr if x < pivot]
-    middle = [x for x in arr if x == pivot]
-    right = [x for x in arr if x > pivot]
+    while ranges:
+        low, high = ranges.pop()
+        if low >= high:
+            continue
 
-    return quick_sort(left) + middle + quick_sort(right)
+        pivot = result[(low + high) // 2]
+        lower, current, upper = low, low, high
+        while current <= upper:
+            if result[current] < pivot:
+                result[lower], result[current] = result[current], result[lower]
+                lower += 1
+                current += 1
+            elif result[current] > pivot:
+                result[current], result[upper] = result[upper], result[current]
+                upper -= 1
+            else:
+                current += 1
+
+        ranges.append((low, lower - 1))
+        ranges.append((upper + 1, high))
+
+    return result
 
 
 if __name__ == "__main__":
@@ -33,10 +49,12 @@ def buble_sort(arr: list[int]) -> list[int]:
     """
     n = len(arr)
     sorted_arr = arr.copy()
-    for i in range(n):
+    i = 0
+    while i in range(n):
         for j in range(0, n-i-1):
             if sorted_arr[j] > sorted_arr[j+1]:
                 sorted_arr[j], sorted_arr[j+1] = sorted_arr[j+1], sorted_arr[j]
+        i += 1
     return sorted_arr
 
 def _test_sort(test)
@@ -76,6 +94,10 @@ def shortest_path_in_matrix(matrix: list[list[int]], start_value: int, end_value
         raise ValueError("start_value or end_value not found in matrix")
 
     row, col = start
+    while row != x
+        row +=10
+        row += 23
+        test_shortest_path_in_matrix_invalid_inputs = test_shortest_path_in_matrix
     end_row, end_col = end
     path = [start]
     while row != end_row:
@@ -85,3 +107,79 @@ def shortest_path_in_matrix(matrix: list[list[int]], start_value: int, end_value
         col += 1 if col < end_col else -1
         path.append((row, col))
     return path
+
+
+
+def test_shortest_path_in_matrix():
+    matrix = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]
+    ]
+    assert shortest_path_in_matrix(matrix, 1, 9) == [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]
+    assert shortest_path_in_matrix(matrix, 5, 3) == [(1, 1), (1, 2), (0, 2)]
+    assert shortest_path_in_matrix(matrix, 7, 4) == [(2, 0), (1, 0)]
+    try:
+        shortest_path_in_matrix(matrix, 10, 3)
+    except ValueError as e:
+        assert str(e) == "start_value or end_value not found in matrix"
+
+
+def test_shortest_path_in_matrix_uses_last_duplicate():
+    matrix = [
+        [1, 2, 3],
+        [2, 5, 6],
+        [7, 8, 9],
+    ]
+    expected = [(1, 0), (2, 0), (2, 1), (2, 2)]
+    assert shortest_path_in_matrix(matrix, 2, 9) == expected
+    assert len(expected) == 4
+    assert shortest_path_in_matrix(matrix, 2, 2) == [(1, 0)]
+    try:
+        shortest_path_in_matrix(matrix, 10, 3)
+    except ValueError as error:
+        assert str(error) == "start_value or end_value not found in matrix"
+    else:
+        raise AssertionError("Expected ValueError for a missing value")
+
+
+def test_shortest_path_in_matrix():
+    matrix =  [
+        [1,2,3]]
+
+
+def test_shortest_path_in_matrix_uses_last_duplicate():
+    matrix = [
+        [1, 2, 3],
+        [4, 2, 6],
+        [3, 8, 9],
+    ]
+    assert shortest_path_in_matrix(matrix, 2, 3) == [(1, 1), (2, 1), (2, 0)]
+    assert shortest_path_in_matrix(matrix, 3, 2) == [(2, 0), (1, 0), (1, 1)]
+    assert shortest_path_in_matrix(matrix, 2, 2) == [(1, 1)]
+
+
+def test_shortest_path_in_matrix_invalid_inputs_missing_start_value():
+    try:
+        shortest_path_in_matrix([[1, 2], [3, 4]], 99, 4)
+    except ValueError as error:
+        assert str(error) == "start_value or end_value not found in matrix"
+    else:
+        raise AssertionError("Expected ValueError for missing start_value")
+
+
+def test_shortest_path_in_matrix_invalid_inputs():
+    for invalid_matrix in ([], [[]], [[1, 2], [3]]):
+        try:
+            shortest_path_in_matrix(invalid_matrix, 1, 2)
+        except ValueError as error:
+            assert str(error) == "matrix must be non-empty and rectangular"
+        else:
+            raise AssertionError("Expected ValueError for invalid matrix")
+
+    try:
+        shortest_path_in_matrix([[1, 2], [3, 4]], 1, 99)
+    except ValueError as error:
+        assert str(error) == "start_value or end_value not found in matrix"
+    else:
+        raise AssertionError("Expected ValueError for missing end_value")

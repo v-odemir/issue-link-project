@@ -57,6 +57,18 @@ class MultipleSubjects(PyTorchDataset):
     def set_targets(self, targets):
         self.targets = targets
     
+    def sort_by_subject_id(self, reverse: bool = False) -> None:
+        """Sort subjects by their ids, reordering data and targets accordingly."""
+        order = np.argsort(np.asarray(self.subject_ids))
+        if reverse:
+            order = order[::-1]
+
+        self.subject_ids = np.asarray(self.subject_ids)[order]
+        if hasattr(self, "data"):
+            self.data = self.data[order]
+        if hasattr(self, "targets"):
+            self.targets = self.targets[order]
+
     def get_subject(self, subject_id):
         index = list(self.subject_ids).index(subject_id)
         return self.data[index], self.targets[index]

@@ -150,3 +150,27 @@
     def sort_strings_alphabetically(values: list) -> list:
         """Return a new list of strings sorted in alphabetical order."""
         return sorted(values)
+
+    @staticmethod
+    def merge_sort(values: list) -> list:
+        """Return a new list sorted in ascending order using merge sort."""
+        if len(values) < 2:
+            return list(values)
+
+        middle = len(values) // 2
+        left = CopilotVS.merge_sort(values[:middle])
+        right = CopilotVS.merge_sort(values[middle:])
+
+        merged = []
+        i = j = 0
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
+                merged.append(left[i])
+                i += 1
+            else:
+                merged.append(right[j])
+                j += 1
+
+        merged.extend(left[i:])
+        merged.extend(right[j:])
+        return merged

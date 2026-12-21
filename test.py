@@ -39,3 +39,14 @@ def chunk_list(items, size):
         raise ValueError("size must be a positive integer")
     items = list(items)
     return [items[i:i + size] for i in range(0, len(items), size)]
+
+
+def flatten_list(nested):
+    """Flatten one level of nesting into a single list.
+
+    Example: [[1, 2], [3]] -> [1, 2, 3]
+    """
+    result = []
+    for sub in nested:
+        result.extend(sub)
+    return result

@@ -180,3 +180,28 @@ def shortest_path_in_matrix(matrix: list, start_value, end_value) -> list:
 		queue = next_queue
 
 	raise ValueError("no path exists between start_value and end_value")
+
+def insertion_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using insertion sort."""
+	result = list(values)
+	index = 1
+	while index < len(result):
+		value = result[index]
+		position = index - 1
+		while position >= 0 and result[position] > value:
+			result[position + 1] = result[position]
+			position -= 1
+		result[position + 1] = value
+		index += 1
+	return result
+
+
+def quick_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using quick sort."""
+	if len(values) <= 1:
+		return list(values)
+	pivot = values[len(values) // 2]
+	less = [item for item in values if item < pivot]
+	equal = [item for item in values if item == pivot]
+	greater = [item for item in values if item > pivot]
+	return quick_sort(less) + equal + quick_sort(greater)

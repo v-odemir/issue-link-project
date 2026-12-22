@@ -205,3 +205,21 @@ def quick_sort(values: list) -> list:
 	equal = [item for item in values if item == pivot]
 	greater = [item for item in values if item > pivot]
 	return quick_sort(less) + equal + quick_sort(greater)
+
+
+def shell_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using shell sort."""
+	result = list(values)
+	gap = len(result) // 2
+	while gap > 0:
+		index = gap
+		while index < len(result):
+			value = result[index]
+			position = index
+			while position >= gap and result[position - gap] > value:
+				result[position] = result[position - gap]
+				position -= gap
+			result[position] = value
+			index += 1
+		gap //= 2
+	return result

@@ -1,20 +1,10 @@
-Birinci satır
-İkinci satır
-Üçüncü satır
-Dördüncü satır
-Beşinci satır
-Altıncı satır
-Yedinci satır
-Sekizinci satır
-Dokuzuncu satır
-Onuncu satır
-On birinci satır
-On ikinci satır
-On üçüncü satır
-On dördüncü satır
-On beşinci satır
-On altıncı satır
-On yedinci satır
-On sekizinci satır
-On dokuzuncu satır
-Yirminci satır
+def buble_sort(items: list[int]) -> list[int]:
+    """Return a copy of items sorted in ascending order with Bubble Sort."""
+    result = items.copy()
+
+    for end in range(len(result) - 1, 0, -1):
+        for index in range(end):
+            if result[index] > result[index + 1]:
+                result[index], result[index + 1] = result[index + 1], result[index]
+
+    return result

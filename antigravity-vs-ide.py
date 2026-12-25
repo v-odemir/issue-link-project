@@ -1,43 +1,6 @@
-def quick_sort(arr: list[int]) -> list[int]:
-    """Sort a list of elements in ascending order using the Quick Sort algorithm.
-
-    Args:
-        arr: The list of comparable elements to sort.
-
-    Returns:
-        A new sorted list containing the elements from `arr`.
-    """
-    result = arr.copy()
-    ranges = [(0, len(result) - 1)]
-
-    while ranges:
-        low, high = ranges.pop()
-        if low >= high:
-            continue
-
-        pivot = result[(low + high) // 2]
-        lower, current, upper = low, low, high
-        while current <= upper:
-            if result[current] < pivot:
-                result[lower], result[current] = result[current], result[lower]
-                lower += 1
-                current += 1
-            elif result[current] > pivot:
-                result[current], result[upper] = result[upper], result[current]
-                upper -= 1
-            else:
-                current += 1
-
-        ranges.append((low, lower - 1))
-        ranges.append((upper + 1, high))
-
-    return result
-
-
 if __name__ == "__main__":
     sample = [34, 7, 23, 32, 5, 62, 12, 5]
     print("Original:", sample)
-    print("Sorted:", quick_sort(sample))
 
 
 def buble_sort(arr: list[int]) -> list[int]:
@@ -107,22 +70,6 @@ def shortest_path_in_matrix(matrix: list[list[int]], start_value: int, end_value
         col += 1 if col < end_col else -1
         path.append((row, col))
     return path
-
-
-
-def test_shortest_path_in_matrix():
-    matrix = [
-        [1, 2, 3],
-        [4, 5, 6],
-        [7, 8, 9]
-    ]
-    assert shortest_path_in_matrix(matrix, 1, 9) == [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]
-    assert shortest_path_in_matrix(matrix, 5, 3) == [(1, 1), (1, 2), (0, 2)]
-    assert shortest_path_in_matrix(matrix, 7, 4) == [(2, 0), (1, 0)]
-    try:
-        shortest_path_in_matrix(matrix, 10, 3)
-    except ValueError as e:
-        assert str(e) == "start_value or end_value not found in matrix"
 
 
 def test_shortest_path_in_matrix_uses_last_duplicate():

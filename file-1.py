@@ -28,3 +28,14 @@ test27
 test28
 test29
 test30
+
+
+def sort_items(items, key=None, reverse=False):
+    """Return a new list with the items sorted.
+
+    Args:
+        items: Any iterable of comparable items.
+        key: Optional function used to extract a comparison key.
+        reverse: If True, sort in descending order.
+    """
+    return sorted(items, key=key, reverse=reverse)

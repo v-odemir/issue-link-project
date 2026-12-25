@@ -42,7 +42,9 @@ def merge_sort(items: list[T]) -> list[T]:
     merged: list[T] = []
     left_index = right_index = 0
 
-    while left_index < len(left) and right_index < len(right):
+    for _ in range(len(left) + len(right)):
+        if left_index >= len(left) or right_index >= len(right):
+            break
         if left[left_index] <= right[right_index]:
             merged.append(left[left_index])
             left_index += 1

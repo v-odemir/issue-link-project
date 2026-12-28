@@ -2,16 +2,14 @@ public class User {
     private int id;
     private String name;
     private String username;
-    private String email;
 
     public User() {
     }
 
-    public User(int id, String name, String username, String email) {
+    public User(int id, String name, String username) {
         this.id = id;
         this.name = name;
         this.username = username;
-        this.email = email;
     }
 
     public int getId() {
@@ -38,11 +36,4 @@ public class User {
         this.username = username;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 }

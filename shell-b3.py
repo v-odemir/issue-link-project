@@ -1,13 +1,17 @@
 def bubble_sort(values):
     items = list(values)
-    for end in range(len(items) - 1, 0, -1):
+    end = len(items) - 1
+    while end > 0:
         swapped = False
-        for i in range(end):
+        i = 0
+        while i < end:
             if items[i] > items[i + 1]:
                 items[i], items[i + 1] = items[i + 1], items[i]
                 swapped = True
+            i += 1
         if not swapped:
             break
+        end -= 1
     return items
 
 

@@ -1,15 +1,15 @@
+import java.util.Objects;
+
 public class Home {
     private int id;
     private String name;
-    private String address;
 
     public Home() {
     }
 
-    public Home(int id, String name, String address) {
+    public Home(int id, String name) {
         this.id = id;
         this.name = name;
-        this.address = address;
     }
 
     public int getId() {
@@ -28,20 +28,28 @@ public class Home {
         this.name = name;
     }
 
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
     @Override
     public String toString() {
         return "Home{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", address='" + address + '\'' +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (!(object instanceof Home)) {
+            return false;
+        }
+        Home home = (Home) object;
+        return id == home.id && Objects.equals(name, home.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name);
     }
 }

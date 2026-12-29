@@ -61,3 +61,18 @@ sample_graph = {
 shortest_paths = dijkstra(sample_graph, 'A')
 print(shortest_paths)
 # Output: {'A': 0, 'B': 3, 'C': 2, 'D': 8, 'E': 10}
+
+
+def insertion_sort(items):
+    """Return a sorted copy of items using the insertion sort algorithm."""
+    result = list(items)
+
+    for index in range(1, len(result)):
+        value = result[index]
+        position = index - 1
+        while position >= 0 and result[position] > value:
+            result[position + 1] = result[position]
+            position -= 1
+        result[position + 1] = value
+
+    return result

@@ -15,28 +15,43 @@ def bubble_sort(items):
     return result
 
 
-def merge_sort(items):
-    """Return a sorted copy of items using the merge sort algorithm."""
-    values = list(items)
-    if len(values) <= 1:
-        return values
+import heapq
 
-    middle = len(values) // 2
-    left = merge_sort(values[:middle])
-    right = merge_sort(values[middle:])
+def dijkstra(graph, start):
+    # Store the shortest distance to each node, initialized to infinity
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
 
-    merged = []
-    left_index = 0
-    right_index = 0
+    # Priority queue stores tuples of (current_distance, current_node)
+    priority_queue = [(0, start)]
 
-    while left_index < len(left) and right_index < len(right):
-        if left[left_index] <= right[right_index]:
-            merged.append(left[left_index])
-            left_index += 1
-        else:
-            merged.append(right[right_index])
-            right_index += 1
+    while priority_queue:
+        current_distance, current_node = heapq.heappop(priority_queue)
 
-    merged.extend(left[left_index:])
-    merged.extend(right[right_index:])
-    return merged
+        # Skip if we have already found a shorter path to this node
+        if current_distance > distances[current_node]:
+            continue
+
+        # Explore neighbors
+        for neighbor, weight in graph[current_node].items():
+            distance = current_distance + weight
+
+            # If a shorter path to the neighbor is found, update and push to queue
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(priority_queue, (distance, neighbor))
+
+    return distances
+
+# Example Usage: Adjacency list representation
+sample_graph = {
+    'A': {'B': 4, 'C': 2},
+    'B': {'A': 4, 'C': 1, 'D': 5},
+    'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+    'D': {'B': 5, 'C': 8, 'E': 2},
+    'E': {'C': 10, 'D': 2}
+}
+
+shortest_paths = dijkstra(sample_graph, 'A')
+print(shortest_paths)
+# Output: {'A': 0, 'B': 3, 'C': 2, 'D': 8, 'E': 10}

@@ -14,21 +14,6 @@ def bubble_sort(items):
     return result
 
 
-def insertion_sort(items):
-    """Return a sorted copy of items using insertion sort."""
-    result = list(items)
-
-    for index in range(1, len(result)):
-        value = result[index]
-        position = index - 1
-        while position >= 0 and result[position] > value:
-            result[position + 1] = result[position]
-            position -= 1
-        result[position + 1] = value
-
-    return result
-
-
 def merge_sort(items):
     """Return a sorted copy of items using merge sort."""
     if len(items) <= 1:

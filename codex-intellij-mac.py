@@ -13,6 +13,23 @@ def bubble_sort(items):
 
     return result
 
+def selection_sort(values: list) -> list:
+	"""Return a new list sorted in ascending order using selection sort."""
+	result = list(values)
+
+	index = 0
+	while index < len(result) - 1:
+		minimum = index
+		candidate = index + 1
+		while candidate < len(result):
+			if result[candidate] < result[minimum]:
+				minimum = candidate
+			candidate += 1
+		if minimum != index:
+			result[index], result[minimum] = result[minimum], result[index]
+		index += 1
+
+	return result
 
 def merge_sort(items):
     """Return a sorted copy of items using merge sort."""

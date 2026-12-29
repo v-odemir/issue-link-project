@@ -33,7 +33,13 @@ def dijkstra(graph, start):
             continue
 
         # Explore neighbors
-        for neighbor, weight in graph[current_node].items():
+        neighbors = iter(graph[current_node].items())
+        while True:
+            try:
+                neighbor, weight = next(neighbors)
+            except StopIteration:
+                break
+
             distance = current_distance + weight
 
             # If a shorter path to the neighbor is found, update and push to queue

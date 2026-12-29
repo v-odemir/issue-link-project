@@ -30,26 +30,3 @@ def selection_sort(values: list) -> list:
 		index += 1
 
 	return result
-
-def merge_sort(items):
-    """Return a sorted copy of items using merge sort."""
-    if len(items) <= 1:
-        return list(items)
-
-    middle = len(items) // 2
-    left = merge_sort(items[:middle])
-    right = merge_sort(items[middle:])
-
-    result = []
-    left_index = right_index = 0
-    while left_index < len(left) and right_index < len(right):
-        if left[left_index] <= right[right_index]:
-            result.append(left[left_index])
-            left_index += 1
-        else:
-            result.append(right[right_index])
-            right_index += 1
-
-    result.extend(left[left_index:])
-    result.extend(right[right_index:])
-    return result

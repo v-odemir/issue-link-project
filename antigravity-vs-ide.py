@@ -20,6 +20,19 @@ def buble_sort(arr: list[int]) -> list[int]:
         i += 1
     return sorted_arr
 
+
+def selection_sort(arr: list[int]) -> list[int]:
+    """Sort a list of integers in ascending order using Selection Sort."""
+    sorted_arr = arr.copy()
+    for i in range(len(sorted_arr)):
+        min_index = i
+        for j in range(i + 1, len(sorted_arr)):
+            if sorted_arr[j] < sorted_arr[min_index]:
+                min_index = j
+        sorted_arr[i], sorted_arr[min_index] = sorted_arr[min_index], sorted_arr[i]
+    return sorted_arr
+
+
 def _test_sort(test)
     lkgjlksdfjgldkfjg
     dsflgkjdlfgkjdfg

@@ -41,3 +41,14 @@ def merge_sort(items):
             result.append(right[j])
             j += 1
     return result + left[i:] + right[j:]
+
+
+def quick_sort(items):
+    if len(items) <= 1:
+        return list(items)
+
+    pivot = items[len(items) // 2]
+    smaller = [x for x in items if x < pivot]
+    equal = [x for x in items if x == pivot]
+    larger = [x for x in items if x > pivot]
+    return quick_sort(smaller) + equal + quick_sort(larger)
